@@ -6,7 +6,7 @@ import { StainAdvisor } from "@/components/StainAdvisor";
 const PHONE = "905325725693";
 const PHONE_DISPLAY = "0532 572 56 93";
 const ADDRESS = "İnönü Mahallesi, Termal Sokak No: 1/A, Sancaktepe / İstanbul";
-const WA = `https://wa.me/${PHONE}?text=${encodeURIComponent("Merhaba, kuru temizleme hakkında bilgi almak istiyorum.")}`;
+const WA = `https://wa.me/${PHONE}?text=${encodeURIComponent("Merhaba, sipariş oluşturmak istiyorum.")}`;
 const DIRECTIONS = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(ADDRESS)}`;
 const MAP = `https://www.google.com/maps?q=${encodeURIComponent(ADDRESS)}&t=k&z=18&output=embed`;
 
@@ -76,7 +76,7 @@ function Index() {
           </h1>
           <p className="mt-4 text-lg text-muted-foreground">Kıyafetleriniz özenle temizlenir, ütülenir ve tertemiz teslim edilir. Her gün 09:00 – 19:00.</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href={WA} target="_blank" rel="noreferrer" className="rounded-full bg-[var(--whatsapp)] px-6 py-3 font-medium text-primary-foreground">WhatsApp</a>
+            <a href={WA} target="_blank" rel="noreferrer" className="rounded-full bg-[var(--whatsapp)] px-6 py-3 font-medium text-primary-foreground">Sipariş Oluştur</a>
             <a href={DIRECTIONS} target="_blank" rel="noreferrer" className="rounded-full border border-primary px-6 py-3 font-medium text-primary">Yol Tarifi</a>
           </div>
         </div>
@@ -150,7 +150,7 @@ function Index() {
 
       <div className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-3 gap-2 border-t bg-card p-2 md:hidden">
         <a href={`tel:+${PHONE}`} className="rounded-xl bg-primary py-3 text-center text-sm font-medium text-primary-foreground">Ara</a>
-        <a href={WA} target="_blank" rel="noreferrer" className="rounded-xl bg-[var(--whatsapp)] py-3 text-center text-sm font-medium text-primary-foreground">WhatsApp</a>
+        <a href={WA} target="_blank" rel="noreferrer" className="rounded-xl bg-[var(--whatsapp)] py-3 text-center text-sm font-medium text-primary-foreground">Sipariş</a>
         <a href={DIRECTIONS} target="_blank" rel="noreferrer" className="rounded-xl border border-primary py-3 text-center text-sm font-medium text-primary">Yol Tarifi</a>
       </div>
       <a href={WA} target="_blank" rel="noreferrer" aria-label="WhatsApp" className="fixed bottom-6 right-6 z-50 hidden h-14 w-14 items-center justify-center rounded-full bg-[var(--whatsapp)] text-2xl text-primary-foreground shadow-xl md:flex">✆</a>

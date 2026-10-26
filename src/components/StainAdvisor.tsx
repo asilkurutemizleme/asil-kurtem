@@ -24,7 +24,7 @@ export function StainAdvisor({ waBase }: { waBase: string }) {
     }
   }
 
-  const wa = `${waBase}?text=${encodeURIComponent(`Merhaba, ${garment} için bilgi almak istiyorum. ${stain}`)}`;
+  const wa = `${waBase}?text=${encodeURIComponent(`Merhaba, ${garment} için sipariş oluşturmak istiyorum. ${stain}`)}`;
 
   return (
     <form onSubmit={submit} className="mt-6 space-y-4 rounded-2xl bg-card p-5 shadow-sm">
@@ -46,7 +46,7 @@ export function StainAdvisor({ waBase }: { waBase: string }) {
       {res?.text && (
         <div className="rounded-xl bg-[var(--soft)] p-4">
           <p className="whitespace-pre-line">{res.text}</p>
-          <a href={wa} target="_blank" rel="noreferrer" className="mt-3 inline-block rounded-full bg-[var(--whatsapp)] px-5 py-2 text-sm font-medium text-primary-foreground">WhatsApp'tan gönder</a>
+          <a href={wa} target="_blank" rel="noreferrer" className="mt-3 inline-block rounded-full bg-[var(--whatsapp)] px-5 py-2 text-sm font-medium text-primary-foreground">Sipariş Oluştur</a>
         </div>
       )}
     </form>

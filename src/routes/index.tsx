@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import logo from "@/assets/asil-logo.png.asset.json";
 import hero from "@/assets/hero.jpg";
+import { PRICES } from "@/lib/prices";
 import { StainAdvisor } from "@/components/StainAdvisor";
 
 const PHONE = "905325725693";
@@ -71,7 +72,6 @@ const services = [
   ["Terzi & Tadilat", "Paça, fermuar ve küçük onarımlar."],
 ];
 
-const prices = ["Takım Elbise (gömlekli)", "Ceket", "Mont", "Abiye", "Gelinlik", "Yorgan"];
 
 
 function Index() {
@@ -126,10 +126,11 @@ function Index() {
       <section id="fiyatlar" className="mx-auto max-w-3xl px-4 py-14 md:py-20">
         <h2 className="text-3xl font-bold text-primary" style={{ fontFamily: "var(--font-display)" }}>Fiyat Listesi</h2>
         <ul className="mt-6 divide-y rounded-2xl bg-card shadow-sm">
-          {prices.map((p) => (
+          {PRICES.map(([p, price]) => (
             <li key={p} className="flex items-center justify-between gap-3 px-5 py-4">
               <span className="font-medium">{p}</span>
-              <a href={`${WA.split("?")[0]}?text=${encodeURIComponent(`Merhaba, ${p} temizliği fiyatı nedir?`)}`} target="_blank" rel="noreferrer" className="shrink-0 text-sm font-medium text-primary underline">Fiyat sor</a>
+              <span className="ml-auto font-semibold text-primary">{price}</span>
+              <a href={`${WA.split("?")[0]}?text=${encodeURIComponent(`Merhaba, ${p} için sipariş oluşturmak istiyorum.`)}`} target="_blank" rel="noreferrer" className="shrink-0 text-sm font-medium text-primary underline">Sipariş</a>
             </li>
           ))}
         </ul>

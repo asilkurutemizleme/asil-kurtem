@@ -8,6 +8,7 @@ export const PRICES: [string, string][] = [
   ["Şişme Mont", "700 ₺"],
   ["Kuştüyü Mont", "1.200 ₺"],
   ["Gelinlik", "3.000 – 5.000 ₺"],
+  ["Abiye", "900 – 1.500 ₺"],
   ["Yorgan", "800 ₺"],
   ["Battaniye", "600 ₺"],
 ];

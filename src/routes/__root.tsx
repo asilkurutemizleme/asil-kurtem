@@ -79,7 +79,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Asil Kuru Temizleme" },
-      { name: "description", content: "Asil Kuru Temizleme – profesyonel kuru temizleme hizmeti." },
+      { name: "description", content: "Asil Kuru Temizleme – Sancaktepe ve Sarıgazi kuru temizleme, ücretsiz kapıdan alım-teslim." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

@@ -20,6 +20,7 @@ const faqs = [
   ["Gelinlik ve abiye temizliği yapıyor musunuz?", "Evet, uzmanlık alanımızdır. Her ürün tek tek incelenir ve özenle temizlenir."],
   ["Toplu yıkama mı yapıyorsunuz?", "Hayır. Her ürünü kişiye özel, tek tek temizliyoruz."],
   ["Nasıl sipariş veririm?", "WhatsApp'tan 0532 572 56 93 numarasına yazın ya da arayın, kapınızdan alalım."],
+  ["Kuru temizleme fiyatlarınız ne kadar?", "Gömlek 300 ₺, pantolon 400 ₺, ceket 600 ₺, mont 600 ₺, takım elbise (gömlekli) 1.200 ₺, abiye 900 – 1.500 ₺, gelinlik 3.000 – 5.000 ₺, yorgan 800 ₺, battaniye 600 ₺."],
 ];
 
 const jsonLd = {
@@ -35,15 +36,32 @@ const jsonLd = {
     addressCountry: "TR",
   },
   openingHours: "Mo-Su 09:00-19:00",
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    opens: "09:00",
+    closes: "19:00",
+  },
   description: ABOUT,
   slogan: "Sancaktepe ve Sarıgazi'nin özenli kuru temizlemecisi",
-  priceRange: "₺₺",
-  areaServed: ["Sancaktepe", "Sarıgazi", "İnönü Mahallesi", "Atatürk Mahallesi", "Yenidoğan", "Samandıra", "Eyüp Sultan Mahallesi", "Meclis Mahallesi", "Abdurrahmangazi", "Kemal Türkler", "Osmangazi", "Veysel Karani", "Sultanbeyli", "Çekmeköy", "Ümraniye", "Ataşehir"],
-  hasOfferCatalog: { "@type": "OfferCatalog", name: "Ücretsiz kapıdan alım ve teslim (Sancaktepe geneli)" },
-  makesOffer: ["Takım elbise", "Ceket", "Mont", "Abiye", "Gelinlik", "Yorgan"].map((n) => ({
-    "@type": "Offer",
-    itemOffered: { "@type": "Service", name: `${n} kuru temizleme` },
-  })),
+  priceRange: "300 ₺ – 5.000 ₺",
+  currenciesAccepted: "TRY",
+  areaServed: ["Sancaktepe", "Sarıgazi", "İnönü Mahallesi", "Atatürk Mahallesi", "Yenidoğan", "Samandıra", "Eyüp Sultan Mahallesi", "Meclis Mahallesi", "Abdurrahmangazi", "Kemal Türkler", "Osmangazi", "Veysel Karani"],
+  potentialAction: { "@type": "OrderAction", target: `https://wa.me/${PHONE}`, name: "Sipariş Oluştur (WhatsApp)" },
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Kuru temizleme fiyat listesi (ücretsiz kapıdan alım ve teslim, Sancaktepe geneli)",
+    itemListElement: PRICES.map(([n, p]) => {
+      const nums = p.replace(/[.₺\s]/g, "").split("–").map(Number);
+      return {
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: `${n} kuru temizleme` },
+        priceSpecification: nums.length > 1
+          ? { "@type": "PriceSpecification", minPrice: nums[0], maxPrice: nums[1], priceCurrency: "TRY" }
+          : { "@type": "PriceSpecification", price: nums[0], priceCurrency: "TRY" },
+      };
+    }),
+  },
 };
 
 export const Route = createFileRoute("/")({
@@ -52,8 +70,11 @@ export const Route = createFileRoute("/")({
       { title: "Asil Kuru Temizleme | Sancaktepe & Sarıgazi Kuru Temizleme – Ücretsiz Servis" },
       { name: "description", content: "Sancaktepe ve Sarıgazi'nin en yakın kuru temizlemecisi. Gelinlik, abiye, takım elbise, yorgan temizliği. Ücretsiz kapıdan alım-teslim. Her gün 09:00–19:00. 0532 572 56 93" },
       { name: "keywords", content: "sancaktepe kuru temizleme, sarıgazi kuru temizleme, en yakın kuru temizleme, yakınımdaki kuru temizleme, sancaktepe kuru temizlemeci, sarıgazi kuru temizlemeci, gelinlik temizleme sancaktepe, abiye temizleme sarıgazi, takım elbise temizleme, yorgan yıkama sancaktepe, perde yıkama sancaktepe, ücretsiz servis kuru temizleme, inönü mahallesi kuru temizleme, samandıra kuru temizleme, yenidoğan kuru temizleme" },
-      { property: "og:title", content: "Asil Kuru Temizleme – Sancaktepe" },
-      { property: "og:description", content: "Sancaktepe'de özenli, profesyonel kuru temizleme. WhatsApp'tan hemen ulaşın." },
+      { property: "og:title", content: "Asil Kuru Temizleme – Sancaktepe & Sarıgazi" },
+      { property: "og:description", content: "Sancaktepe ve Sarıgazi'de özenli kuru temizleme. Ücretsiz kapıdan alım-teslim, her gün 09:00–19:00. WhatsApp'tan sipariş oluşturun." },
+      { property: "og:type", content: "website" },
+      { property: "og:locale", content: "tr_TR" },
+      { name: "twitter:card", content: "summary" },
     ],
     scripts: [
       { type: "application/ld+json", children: JSON.stringify(jsonLd) },

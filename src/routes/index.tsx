@@ -10,6 +10,17 @@ const WA = `https://wa.me/${PHONE}?text=${encodeURIComponent("Merhaba, sipariş 
 const DIRECTIONS = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(ADDRESS)}`;
 const MAP = `https://www.google.com/maps?q=${encodeURIComponent(ADDRESS)}&t=k&z=18&output=embed`;
 
+const ABOUT = "Sancaktepe İnönü Mahallesi'nde faaliyet gösteren Asil Kuru Temizleme, profesyonel kıyafet bakımı ve hijyen çözümleri sunmaktadır. Toplu yıkama yapmak yerine, her ürünü kişiye özel olarak tek tek inceliyor ve büyük bir özenle temizliyoruz. Uzmanlık alanımız olan gelinlik temizleme, abiye ve gece kıyafetleri temizliğinin yanı sıra takım elbise ve ev tekstili ürünlerinde de titiz bir işçilik sağlıyoruz. Sancaktepe genelinde ücretsiz servis imkanımızla kıyafetlerinizi kapınızdan teslim alıyor ve temizlendikten sonra yine kapınıza kadar özenle teslim ediyoruz.";
+
+const faqs = [
+  ["Sancaktepe'de en yakın kuru temizleme nerede?", "Asil Kuru Temizleme, İnönü Mahallesi Termal Sokak No: 1/A, Sancaktepe'dedir. Sarıgazi ve Sancaktepe'nin tüm mahallelerine hizmet veriyoruz."],
+  ["Sarıgazi'ye servisiniz var mı?", "Evet. Sancaktepe genelinde, Sarıgazi dahil, kıyafetlerinizi kapınızdan ücretsiz alıp temizlendikten sonra kapınıza teslim ediyoruz."],
+  ["Çalışma saatleriniz nedir?", "Her gün 09:00 – 19:00 arası açığız."],
+  ["Gelinlik ve abiye temizliği yapıyor musunuz?", "Evet, uzmanlık alanımızdır. Her ürün tek tek incelenir ve özenle temizlenir."],
+  ["Toplu yıkama mı yapıyorsunuz?", "Hayır. Her ürünü kişiye özel, tek tek temizliyoruz."],
+  ["Nasıl sipariş veririm?", "WhatsApp'tan 0532 572 56 93 numarasına yazın ya da arayın, kapınızdan alalım."],
+];
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "DryCleaningOrLaundry",
@@ -23,7 +34,11 @@ const jsonLd = {
     addressCountry: "TR",
   },
   openingHours: "Mo-Su 09:00-19:00",
-  areaServed: ["Sancaktepe", "Sultanbeyli", "Ataşehir", "Ümraniye", "Çekmeköy", "Kartal"],
+  description: ABOUT,
+  slogan: "Sancaktepe ve Sarıgazi'nin özenli kuru temizlemecisi",
+  priceRange: "₺₺",
+  areaServed: ["Sancaktepe", "Sarıgazi", "İnönü Mahallesi", "Atatürk Mahallesi", "Yenidoğan", "Samandıra", "Eyüp Sultan Mahallesi", "Meclis Mahallesi", "Abdurrahmangazi", "Kemal Türkler", "Osmangazi", "Veysel Karani", "Sultanbeyli", "Çekmeköy", "Ümraniye", "Ataşehir"],
+  hasOfferCatalog: { "@type": "OfferCatalog", name: "Ücretsiz kapıdan alım ve teslim (Sancaktepe geneli)" },
   makesOffer: ["Takım elbise", "Ceket", "Mont", "Abiye", "Gelinlik", "Yorgan"].map((n) => ({
     "@type": "Offer",
     itemOffered: { "@type": "Service", name: `${n} kuru temizleme` },
@@ -33,13 +48,16 @@ const jsonLd = {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Asil Kuru Temizleme | Sancaktepe Kuru Temizleme" },
-      { name: "description", content: "Sancaktepe İnönü Mahallesi'nde kuru temizleme: takım elbise, mont, abiye, gelinlik, yorgan. 09:00–19:00 açık. WhatsApp: 0532 572 56 93." },
-      { name: "keywords", content: "sancaktepe kuru temizleme, kuru temizleme sancaktepe, gelinlik temizleme, yorgan yıkama, mont temizleme, abiye temizleme, takım elbise temizleme" },
+      { title: "Asil Kuru Temizleme | Sancaktepe & Sarıgazi Kuru Temizleme – Ücretsiz Servis" },
+      { name: "description", content: "Sancaktepe ve Sarıgazi'nin en yakın kuru temizlemecisi. Gelinlik, abiye, takım elbise, yorgan temizliği. Ücretsiz kapıdan alım-teslim. Her gün 09:00–19:00. 0532 572 56 93" },
+      { name: "keywords", content: "sancaktepe kuru temizleme, sarıgazi kuru temizleme, en yakın kuru temizleme, yakınımdaki kuru temizleme, sancaktepe kuru temizlemeci, sarıgazi kuru temizlemeci, gelinlik temizleme sancaktepe, abiye temizleme sarıgazi, takım elbise temizleme, yorgan yıkama sancaktepe, perde yıkama sancaktepe, ücretsiz servis kuru temizleme, inönü mahallesi kuru temizleme, samandıra kuru temizleme, yenidoğan kuru temizleme" },
       { property: "og:title", content: "Asil Kuru Temizleme – Sancaktepe" },
       { property: "og:description", content: "Sancaktepe'de özenli, profesyonel kuru temizleme. WhatsApp'tan hemen ulaşın." },
     ],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify(jsonLd) }],
+    scripts: [
+      { type: "application/ld+json", children: JSON.stringify(jsonLd) },
+      { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }) },
+    ],
   }),
   component: Index,
 });
@@ -55,11 +73,6 @@ const services = [
 
 const prices = ["Takım Elbise (gömlekli)", "Ceket", "Mont", "Abiye", "Gelinlik", "Yorgan"];
 
-const faqs = [
-  ["Çalışma saatleriniz nedir?", "Her gün 09:00 – 19:00 arası açığız."],
-  ["Neredesiniz?", ADDRESS],
-  ["Gelinlik temizliği yapıyor musunuz?", "Evet, gelinlik ve abiyeler özel bakımla temizlenir."],
-];
 
 function Index() {
   return (
@@ -72,15 +85,21 @@ function Index() {
       <section className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-8 md:grid-cols-2 md:px-6 md:py-12">
         <div>
           <h1 className="text-4xl font-extrabold leading-tight text-primary md:text-6xl" style={{ fontFamily: "var(--font-display)" }}>
-            Sancaktepe'de kuru temizleme.
+            Sancaktepe ve Sarıgazi'de kuru temizleme.
           </h1>
-          <p className="mt-4 text-lg text-muted-foreground">Kıyafetleriniz özenle temizlenir, ütülenir ve tertemiz teslim edilir. Her gün 09:00 – 19:00.</p>
+          <p className="mt-4 text-lg text-muted-foreground">Her ürün tek tek, özenle temizlenir. Ücretsiz kapıdan alım ve teslim. Her gün 09:00 – 19:00.</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a href={WA} target="_blank" rel="noreferrer" className="rounded-full bg-[var(--whatsapp)] px-6 py-3 font-medium text-primary-foreground">Sipariş Oluştur</a>
             <a href={DIRECTIONS} target="_blank" rel="noreferrer" className="rounded-full border border-primary px-6 py-3 font-medium text-primary">Yol Tarifi</a>
           </div>
         </div>
         <img src={hero} alt="Temizlenmiş kıyafetler" width={1600} height={1008} className="rounded-3xl shadow-xl" />
+      </section>
+
+      <section id="hakkimizda" className="mx-auto max-w-3xl px-4 pb-12">
+        <h2 className="text-3xl font-bold text-primary" style={{ fontFamily: "var(--font-display)" }}>Sancaktepe ve Sarıgazi'de Kuru Temizleme</h2>
+        <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{ABOUT}</p>
+        <p className="mt-4 rounded-2xl bg-[var(--soft)] p-4 font-medium text-primary">🚚 Sancaktepe geneli ücretsiz kapıdan alım ve teslim</p>
       </section>
 
       <section id="hizmetler" className="bg-[var(--soft)] py-14 md:py-20">

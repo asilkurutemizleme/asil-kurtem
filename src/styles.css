@@ -72,6 +72,7 @@
   --primary: oklch(0.45 0.17 258);
   --sky: oklch(0.7 0.13 235);
   --soft: oklch(0.95 0.03 240);
+  --whatsapp: oklch(0.62 0.17 150);
   --font-display: "Outfit", sans-serif;
   --font-body: "Figtree", sans-serif;
   --primary-foreground: oklch(0.984 0.003 247.858);

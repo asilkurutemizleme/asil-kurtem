@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import logo from "@/assets/asil-logo.png.asset.json";
 import hero from "@/assets/hero.jpg";
+import { StainAdvisor } from "@/components/StainAdvisor";
 
 const PHONE = "905325725693";
 const PHONE_DISPLAY = "0532 572 56 93";
@@ -95,6 +96,12 @@ function Index() {
             ))}
           </div>
         </div>
+      </section>
+
+      <section id="danisman" className="mx-auto max-w-3xl px-4 pt-14 md:pt-20">
+        <h2 className="text-3xl font-bold text-primary" style={{ fontFamily: "var(--font-display)" }}>Lekenizi Anlatın</h2>
+        <p className="mt-2 text-muted-foreground">Giysinizi seçin, lekeyi yazın; yapay zekâ size uygun hizmeti önersin.</p>
+        <StainAdvisor waBase={`https://wa.me/${PHONE}`} />
       </section>
 
       <section id="fiyatlar" className="mx-auto max-w-3xl px-4 py-14 md:py-20">

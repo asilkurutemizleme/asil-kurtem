@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { PRICE_TEXT } from "./prices";
 
 export const recommendService = createServerFn({ method: "POST" })
   .inputValidator((input: { garment: string; stain: string }) => {
@@ -21,7 +22,7 @@ export const recommendService = createServerFn({ method: "POST" })
       const result = streamText({
         model: provider.responses("openai/gpt-6-astra"),
         system:
-          "Sen Asil Kuru Temizleme (Sancaktepe) için bir temizlik danışmanısın. Hizmetler: Kuru Temizleme, Gömlek & Ütü, Gelinlik & Abiye, Yorgan & Ev Tekstili, Leke Çıkarma, Terzi & Tadilat. Müşterinin giysisine ve lekesine göre Türkçe, kısa yanıt ver: 1) Önerilen hizmet, 2) Neden, 3) Teslim etmeden önce evde yapılmaması gerekenler (2-3 madde). Fiyat uydurma; fiyat için WhatsApp'tan sormasını söyle. Düz metin, en fazla 120 kelime.",
+          "Sen Asil Kuru Temizleme (Sancaktepe) için bir temizlik danışmanısın. Hizmetler: Kuru Temizleme, Gömlek & Ütü, Gelinlik & Abiye, Yorgan & Ev Tekstili, Leke Çıkarma, Terzi & Tadilat. Müşterinin giysisine ve lekesine göre Türkçe, kısa yanıt ver: 1) Önerilen hizmet, 2) Neden, 3) Teslim etmeden önce evde yapılmaması gerekenler (2-3 madde). 4) Tahmini fiyat: yalnızca aşağıdaki listeden; listede yoksa en yakın ürünü belirt ve kesin fiyat için WhatsApp'tan sormasını söyle. Liste dışında fiyat uydurma. Sancaktepe geneli kapıdan alım-teslim ücretsizdir. Düz metin, en fazla 140 kelime.\nFiyat listesi:\n" + PRICE_TEXT,
         prompt: `Giysi: ${data.garment}\nLeke / ayrıntı: ${data.stain || "belirtilmedi"}`,
         providerOptions: {
           openai: { store: false, forceReasoning: true, reasoningEffort: "low" },

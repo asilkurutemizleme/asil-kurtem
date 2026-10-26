@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { recommendService } from "@/lib/advisor.functions";
 
-const garments = ["Takım elbise", "Gömlek", "Ceket", "Mont", "Abiye", "Gelinlik", "Yorgan", "Perde", "Diğer"];
+const garments = ["Takım elbise", "Gömlek", "Ceket", "Pantolon", "Kaşe kaban", "Mont", "Şişme mont", "Kuştüyü mont", "Abiye", "Gelinlik", "Yorgan", "Battaniye", "Perde", "Diğer"];
 
 export function StainAdvisor({ waBase }: { waBase: string }) {
   const ask = useServerFn(recommendService);

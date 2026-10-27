@@ -1,21 +1,35 @@
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import logo from "@/assets/asil-logo.png.asset.json";
 import hero from "@/assets/hero.jpg";
+import dukkan from "@/assets/dukkan.jpeg.asset.json";
 import { PRICES } from "@/lib/prices";
 import { StainAdvisor } from "@/components/StainAdvisor";
+import { GoogleReviews } from "@/components/GoogleReviews";
 
 const PHONE = "905325725693";
 const PHONE_DISPLAY = "0532 572 56 93";
+const OWNER = "Koray Arslan";
 const ADDRESS = "İnönü Mahallesi, Termal Sokak No: 1/A, Sancaktepe / İstanbul";
 const WA = `https://wa.me/${PHONE}?text=${encodeURIComponent("Merhaba, sipariş oluşturmak istiyorum.")}`;
 const DIRECTIONS = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(ADDRESS)}`;
-const MAP = `https://www.google.com/maps?q=${encodeURIComponent(ADDRESS)}&t=k&z=18&output=embed`;
+const MAP = `https://www.google.com/maps?q=${encodeURIComponent(ADDRESS)}&t=k&z=16&output=embed`;
+const INSTAGRAM = "https://www.instagram.com/tcasilkurutemizleme";
 
-const ABOUT = "Sancaktepe İnönü Mahallesi'nde faaliyet gösteren Asil Kuru Temizleme, profesyonel kıyafet bakımı ve hijyen çözümleri sunmaktadır. Toplu yıkama yapmak yerine, her ürünü kişiye özel olarak tek tek inceliyor ve büyük bir özenle temizliyoruz. Uzmanlık alanımız olan gelinlik temizleme, abiye ve gece kıyafetleri temizliğinin yanı sıra takım elbise ve ev tekstili ürünlerinde de titiz bir işçilik sağlıyoruz. Sancaktepe genelinde ücretsiz servis imkanımızla kıyafetlerinizi kapınızdan teslim alıyor ve temizlendikten sonra yine kapınıza kadar özenle teslim ediyoruz.";
+const ABOUT = "Sancaktepe İnönü Mahallesi'nde faaliyet gösteren Asil Kuru Temizleme, profesyonel kıyafet bakımı ve hijyen çözümleri sunmaktadır. Toplu yıkama yapmak yerine, her ürünü kişiye özel olarak tek tek inceliyor ve büyük bir özenle temizliyoruz. Uzmanlık alanımız olan gelinlik temizleme, abiye ve gece kıyafetleri temizliğinin yanı sıra takım elbise ve ev tekstili ürünlerinde de titiz bir işçilik sağlıyoruz. Dükkanımızın yaklaşık 3 km çevresindeki mahallelere ücretsiz servis imkanımızla kıyafetlerinizi kapınızdan teslim alıyor ve temizlendikten sonra yine kapınıza kadar özenle teslim ediyoruz.";
+
+const SERVICE_AREAS = {
+  sancaktepe: ["İnönü", "Sarıgazi", "Meclis", "Kemal Türkler", "Atatürk", "Emek"],
+  cekmekoy: ["Çamlık", "Madenler", "Mehmet Akif", "Hamidiye"],
+};
 
 const faqs = [
-  ["Sancaktepe'de en yakın kuru temizleme nerede?", "Asil Kuru Temizleme, İnönü Mahallesi Termal Sokak No: 1/A, Sancaktepe'dedir. Sarıgazi ve Sancaktepe'nin tüm mahallelerine hizmet veriyoruz."],
-  ["Sarıgazi'ye servisiniz var mı?", "Evet. Sancaktepe genelinde, Sarıgazi dahil, kıyafetlerinizi kapınızdan ücretsiz alıp temizlendikten sonra kapınıza teslim ediyoruz."],
+  ["Sancaktepe'de en yakın kuru temizleme nerede?", "Asil Kuru Temizleme, İnönü Mahallesi Termal Sokak No: 1/A, Sancaktepe'dedir. Sarıgazi Metro İstasyonu'na yürüme mesafesindeyiz."],
+  ["Hangi mahallelere ücretsiz servisiniz var?", `Dükkanımızın yaklaşık 3 km çevresindeki mahallelere ücretsiz kapıdan alım ve teslim yapıyoruz. Sancaktepe: ${SERVICE_AREAS.sancaktepe.join(", ")}. Çekmeköy: ${SERVICE_AREAS.cekmekoy.join(", ")}.`],
+  ["Çekmeköy'e servisiniz var mı?", "Evet! Çekmeköy'ün Çamlık, Madenler, Mehmet Akif ve Hamidiye mahallelerine ücretsiz servis yapıyoruz."],
+  ["Kıyafetlerim ne zaman hazır olur?", "Her ürünü tek tek, kişiye özel ve büyük bir özenle temizlediğimiz için standart teslimat süremiz minimum 48 saatten başlamaktadır. Gelinlik, abiye ve özel kumaşlarda süre değişebilir."],
+  ["Express (acil) servisiniz var mı?", "Evet. Express işlem, ürünü dükkanımıza kendiniz getirmeniz şartıyla yapılmaktadır. Acil durumlar için lütfen önceden 0532 572 56 93 numarasından bilgi alın."],
+  ["Ödeme nasıl yapılıyor?", "Kapıda teslimatta nakit, kredi kartı (mobil POS) veya Havale/EFT ile ödeme yapabilirsiniz."],
   ["Çalışma saatleriniz nedir?", "Her gün 09:00 – 19:00 arası açığız."],
   ["Gelinlik ve abiye temizliği yapıyor musunuz?", "Evet, uzmanlık alanımızdır. Her ürün tek tek incelenir ve özenle temizlenir."],
   ["Toplu yıkama mı yapıyorsunuz?", "Hayır. Her ürünü kişiye özel, tek tek temizliyoruz."],
@@ -28,6 +42,8 @@ const jsonLd = {
   "@type": "DryCleaningOrLaundry",
   name: "Asil Kuru Temizleme",
   telephone: "+90 532 572 56 93",
+  founder: { "@type": "Person", name: OWNER },
+  sameAs: [INSTAGRAM],
   address: {
     "@type": "PostalAddress",
     streetAddress: "İnönü Mahallesi, Termal Sokak No: 1/A",
@@ -46,11 +62,16 @@ const jsonLd = {
   slogan: "Sancaktepe ve Sarıgazi'nin özenli kuru temizlemecisi",
   priceRange: "300 ₺ – 5.000 ₺",
   currenciesAccepted: "TRY",
-  areaServed: ["Sancaktepe", "Sarıgazi", "İnönü Mahallesi", "Atatürk Mahallesi", "Yenidoğan", "Samandıra", "Eyüp Sultan Mahallesi", "Meclis Mahallesi", "Abdurrahmangazi", "Kemal Türkler", "Osmangazi", "Veysel Karani"],
+  areaServed: [
+    "Sancaktepe", "Sarıgazi", "İnönü Mahallesi", "Meclis Mahallesi", "Kemal Türkler Mahallesi",
+    "Atatürk Mahallesi", "Emek Mahallesi", "Çekmeköy", "Çamlık Mahallesi", "Madenler Mahallesi",
+    "Mehmet Akif Mahallesi", "Hamidiye Mahallesi",
+  ],
+  aggregateRating: { "@type": "AggregateRating", ratingValue: "5.0", reviewCount: "6" },
   potentialAction: { "@type": "OrderAction", target: `https://wa.me/${PHONE}`, name: "Sipariş Oluştur (WhatsApp)" },
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: "Kuru temizleme fiyat listesi (ücretsiz kapıdan alım ve teslim, Sancaktepe geneli)",
+    name: "Kuru temizleme fiyat listesi (ücretsiz kapıdan alım ve teslim, 3 km çevresi)",
     itemListElement: PRICES.map(([n, p]) => {
       const nums = p.replace(/[.₺\s]/g, "").split("–").map(Number);
       return {
@@ -69,7 +90,7 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: "Asil Kuru Temizleme | Sancaktepe & Sarıgazi Kuru Temizleme – Ücretsiz Servis" },
       { name: "description", content: "Sancaktepe ve Sarıgazi'nin en yakın kuru temizlemecisi. Gelinlik, abiye, takım elbise, yorgan temizliği. Ücretsiz kapıdan alım-teslim. Her gün 09:00–19:00. 0532 572 56 93" },
-      { name: "keywords", content: "sancaktepe kuru temizleme, sarıgazi kuru temizleme, en yakın kuru temizleme, yakınımdaki kuru temizleme, sancaktepe kuru temizlemeci, sarıgazi kuru temizlemeci, gelinlik temizleme sancaktepe, abiye temizleme sarıgazi, takım elbise temizleme, yorgan yıkama sancaktepe, perde yıkama sancaktepe, ücretsiz servis kuru temizleme, inönü mahallesi kuru temizleme, samandıra kuru temizleme, yenidoğan kuru temizleme" },
+      { name: "keywords", content: "sancaktepe kuru temizleme, sarıgazi kuru temizleme, en yakın kuru temizleme, yakınımdaki kuru temizleme, sancaktepe kuru temizlemeci, sarıgazi kuru temizlemeci, gelinlik temizleme sancaktepe, abiye temizleme sarıgazi, takım elbise temizleme, yorgan yıkama sancaktepe, perde yıkama sancaktepe, ücretsiz servis kuru temizleme, inönü mahallesi kuru temizleme, çekmeköy kuru temizleme, çamlık kuru temizleme, madenler kuru temizleme" },
       { property: "og:title", content: "Asil Kuru Temizleme – Sancaktepe & Sarıgazi" },
       { property: "og:description", content: "Sancaktepe ve Sarıgazi'de özenli kuru temizleme. Ücretsiz kapıdan alım-teslim, her gün 09:00–19:00. WhatsApp'tan sipariş oluşturun." },
       { property: "og:type", content: "website" },
@@ -93,14 +114,62 @@ const services = [
   ["Terzi & Tadilat", "Paça, fermuar ve küçük onarımlar."],
 ];
 
-
+const menuLinks = [
+  ["Hizmetlerimiz", "#hizmetler"],
+  ["Lekenizi Anlatın", "#danisman"],
+  ["Fiyat Listesi", "#fiyatlar"],
+  ["Müşteri Yorumları", "#yorumlar"],
+  ["Sık Sorulanlar", "#sss"],
+  ["İletişim & Harita", "#iletisim"],
+];
 
 function Index() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
     <div className="min-h-screen bg-background pb-20 text-foreground md:pb-0" style={{ fontFamily: "var(--font-body)" }}>
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 md:px-6">
-        <img src={logo.url} alt="Asil Kuru Temizleme logosu" className="h-12 w-auto mix-blend-multiply md:h-14" />
-        <a href={`tel:+${PHONE}`} className="rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">Ara</a>
+      <header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 md:px-6">
+          <img src={logo.url} alt="Asil Kuru Temizleme logosu" className="h-12 w-auto mix-blend-multiply md:h-14" />
+          <div className="flex items-center gap-2">
+            <a href={`tel:+${PHONE}`} className="hidden rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground md:block">Ara</a>
+            <button
+              type="button"
+              onClick={() => setMenuOpen((o) => !o)}
+              aria-label={menuOpen ? "Menüyü kapat" : "Menüyü aç"}
+              aria-expanded={menuOpen}
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-border text-primary"
+            >
+              {menuOpen ? (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-6 w-6"><path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" /></svg>
+              ) : (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-6 w-6"><path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" /></svg>
+              )}
+            </button>
+          </div>
+        </div>
+        {menuOpen && (
+          <nav className="border-t bg-background px-4 py-4 md:px-6">
+            <ul className="mx-auto grid max-w-6xl gap-1">
+              {menuLinks.map(([label, href]) => (
+                <li key={href}>
+                  <a href={href} onClick={() => setMenuOpen(false)} className="block rounded-xl px-4 py-3 font-medium text-foreground hover:bg-[var(--soft)]">
+                    {label}
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a href={INSTAGRAM} target="_blank" rel="noreferrer" className="block rounded-xl px-4 py-3 font-medium text-foreground hover:bg-[var(--soft)]">
+                  Instagram
+                </a>
+              </li>
+              <li className="mt-2 flex gap-2 px-4 md:hidden">
+                <a href={`tel:+${PHONE}`} className="flex-1 rounded-xl bg-primary py-3 text-center text-sm font-medium text-primary-foreground">Ara</a>
+                <a href={WA} target="_blank" rel="noreferrer" className="flex-1 rounded-xl bg-[var(--whatsapp)] py-3 text-center text-sm font-medium text-primary-foreground">Sipariş Oluştur</a>
+              </li>
+            </ul>
+          </nav>
+        )}
       </header>
 
       <section className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-8 md:grid-cols-2 md:px-6 md:py-12">
@@ -120,7 +189,7 @@ function Index() {
       <section id="hakkimizda" className="mx-auto max-w-3xl px-4 pb-12">
         <h2 className="text-3xl font-bold text-primary" style={{ fontFamily: "var(--font-display)" }}>Sancaktepe ve Sarıgazi'de Kuru Temizleme</h2>
         <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{ABOUT}</p>
-        <p className="mt-4 rounded-2xl bg-[var(--soft)] p-4 font-medium text-primary">🚚 Sancaktepe geneli ücretsiz kapıdan alım ve teslim</p>
+        <p className="mt-4 rounded-2xl bg-[var(--soft)] p-4 font-medium text-primary">🚚 Dükkanımızın 3 km çevresinde ücretsiz kapıdan alım ve teslim</p>
       </section>
 
       <section id="hizmetler" className="bg-[var(--soft)] py-14 md:py-20">
@@ -157,37 +226,54 @@ function Index() {
         </ul>
       </section>
 
-      <section className="bg-[var(--soft)] py-14">
-        <div className="mx-auto max-w-3xl px-4">
-          <h2 className="text-3xl font-bold text-primary" style={{ fontFamily: "var(--font-display)" }}>Sık Sorulanlar</h2>
-          <div className="mt-6 space-y-3">
-            {faqs.map(([q, a]) => (
-              <details key={q} className="rounded-2xl bg-card p-5 shadow-sm">
-                <summary className="cursor-pointer font-semibold">{q}</summary>
-                <p className="mt-2 text-muted-foreground">{a}</p>
-              </details>
-            ))}
-          </div>
+      <section id="yorumlar" className="bg-[var(--soft)] py-14 md:py-20">
+        <div className="mx-auto max-w-6xl px-4 md:px-6">
+          <GoogleReviews />
         </div>
       </section>
 
-      <section id="iletisim" className="mx-auto max-w-6xl px-4 py-14 md:px-6 md:py-20">
-        <h2 className="text-3xl font-bold text-primary" style={{ fontFamily: "var(--font-display)" }}>Bize Ulaşın</h2>
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
-          <div className="space-y-3 text-lg">
-            <p><strong>Adres:</strong> {ADDRESS}</p>
-            <p><strong>Telefon:</strong> <a href={`tel:+${PHONE}`} className="text-primary underline">{PHONE_DISPLAY}</a></p>
-            <p><strong>Saatler:</strong> Her gün 09:00 – 19:00</p>
-            <div className="flex flex-wrap gap-3 pt-2">
-              <a href={WA} target="_blank" rel="noreferrer" className="rounded-full bg-[var(--whatsapp)] px-6 py-3 font-medium text-primary-foreground">WhatsApp'tan Yaz</a>
-              <a href={DIRECTIONS} target="_blank" rel="noreferrer" className="rounded-full bg-primary px-6 py-3 font-medium text-primary-foreground">Yol Tarifi Al</a>
+      <section id="sss" className="mx-auto max-w-3xl px-4 py-14 md:py-20">
+        <h2 className="text-3xl font-bold text-primary" style={{ fontFamily: "var(--font-display)" }}>Sık Sorulanlar</h2>
+        <div className="mt-6 space-y-3">
+          {faqs.map(([q, a]) => (
+            <details key={q} className="rounded-2xl bg-card p-5 shadow-sm">
+              <summary className="cursor-pointer font-semibold">{q}</summary>
+              <p className="mt-2 text-muted-foreground">{a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section id="iletisim" className="bg-[var(--soft)] py-14 md:py-20">
+        <div className="mx-auto max-w-6xl px-4 md:px-6">
+          <h2 className="text-3xl font-bold text-primary" style={{ fontFamily: "var(--font-display)" }}>Bize Ulaşın</h2>
+          <div className="mt-6 grid gap-6 md:grid-cols-2">
+            <div className="space-y-3 text-lg">
+              <p><strong>İşletme Yetkilisi:</strong> {OWNER}</p>
+              <p><strong>Adres:</strong> {ADDRESS}</p>
+              <p><strong>Telefon:</strong> <a href={`tel:+${PHONE}`} className="text-primary underline">{PHONE_DISPLAY}</a></p>
+              <p><strong>Saatler:</strong> Her gün 09:00 – 19:00</p>
+              <p><strong>Instagram:</strong> <a href={INSTAGRAM} target="_blank" rel="noreferrer" className="text-primary underline">@tcasilkurutemizleme</a></p>
+              <p className="rounded-2xl bg-card p-4 text-base font-medium text-primary">🚇 Sarıgazi Metro İstasyonu'na yürüme mesafesindeyiz</p>
+              <div className="flex flex-wrap gap-3 pt-2">
+                <a href={WA} target="_blank" rel="noreferrer" className="rounded-full bg-[var(--whatsapp)] px-6 py-3 font-medium text-primary-foreground">WhatsApp'tan Yaz</a>
+                <a href={DIRECTIONS} target="_blank" rel="noreferrer" className="rounded-full bg-primary px-6 py-3 font-medium text-primary-foreground">Yol Tarifi Al</a>
+              </div>
+            </div>
+            <div className="space-y-4">
+              <iframe title="Asil Kuru Temizleme uydu haritası" src={MAP} loading="lazy" className="h-72 w-full rounded-3xl border-0 shadow-lg" referrerPolicy="no-referrer-when-downgrade" />
+              <img src={dukkan.url} alt="Asil Kuru Temizleme dükkan dış görünümü" loading="lazy" className="w-full rounded-3xl object-cover shadow-lg" />
             </div>
           </div>
-          <iframe title="Asil Kuru Temizleme uydu haritası" src={MAP} loading="lazy" className="h-80 w-full rounded-3xl border-0 shadow-lg" referrerPolicy="no-referrer-when-downgrade" />
         </div>
       </section>
 
-      <footer className="border-t py-6 text-center text-sm text-muted-foreground">© {new Date().getFullYear()} Asil Kuru Temizleme · Sancaktepe</footer>
+      <footer className="border-t py-8 text-center text-sm text-muted-foreground">
+        <p>© {new Date().getFullYear()} Asil Kuru Temizleme · Sancaktepe</p>
+        <p className="mx-auto mt-3 max-w-2xl px-4 text-xs leading-relaxed">
+          KVKK Aydınlatma Bildirimi: Bu site ve WhatsApp üzerinden paylaştığınız ad, telefon ve sipariş bilgileri, 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında yalnızca siparişinizin yürütülmesi ve size ulaşılması amacıyla işlenir; üçüncü kişilerle paylaşılmaz.
+        </p>
+      </footer>
 
       <div className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-3 gap-2 border-t bg-card p-2 md:hidden">
         <a href={`tel:+${PHONE}`} className="rounded-xl bg-primary py-3 text-center text-sm font-medium text-primary-foreground">Ara</a>

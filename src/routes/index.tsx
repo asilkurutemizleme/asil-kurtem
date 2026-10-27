@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import logo from "@/assets/asil-logo.png.asset.json";
-import hero from "@/assets/hero.jpg";
+import heroAsset from "@/assets/dukkan-ici.jpg.asset.json";
 import dukkan from "@/assets/dukkan.jpeg.asset.json";
 import { PRICES } from "@/lib/prices";
 import { StainAdvisor } from "@/components/StainAdvisor";
@@ -183,7 +183,7 @@ function Index() {
             <a href={DIRECTIONS} target="_blank" rel="noreferrer" className="rounded-full border border-primary px-6 py-3 font-medium text-primary">Yol Tarifi</a>
           </div>
         </div>
-        <img src={hero} alt="Temizlenmiş kıyafetler" width={1600} height={1008} className="rounded-3xl shadow-xl" />
+        <img src={heroAsset.url} alt="Asil Kuru Temizleme dükkanı içi: logolu banko, gelinlikler ve iş başında Koray Arslan" width={1086} height={869} className="rounded-3xl shadow-xl" />
       </section>
 
       <section id="hakkimizda" className="mx-auto max-w-3xl px-4 pb-12">

@@ -135,7 +135,7 @@ function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-background pb-20 text-foreground md:pb-0" style={{ fontFamily: "var(--font-body)" }}>
+    <div className="min-h-screen bg-background text-foreground" style={{ fontFamily: "var(--font-body)" }}>
       <header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 md:px-6">
           <img src={logo.url} alt="Asil Kuru Temizleme logosu" className="h-12 w-auto mix-blend-multiply md:h-14" />
@@ -155,6 +155,11 @@ function Index() {
               )}
             </button>
           </div>
+        </div>
+        <div className="grid grid-cols-3 gap-2 border-t px-3 py-2 md:hidden">
+          <a href={`tel:+${PHONE}`} className="rounded-xl bg-primary py-2 text-center text-sm font-medium text-primary-foreground">Ara</a>
+          <a href={WA} target="_blank" rel="noreferrer" className="rounded-xl bg-[var(--whatsapp)] py-2 text-center text-sm font-medium text-primary-foreground">Sipariş</a>
+          <a href={DIRECTIONS} target="_blank" rel="noreferrer" className="rounded-xl border border-primary py-2 text-center text-sm font-medium text-primary">Yol Tarifi</a>
         </div>
         {menuOpen && (
           <nav className="border-t bg-background px-4 py-4 md:px-6">
@@ -310,11 +315,6 @@ function Index() {
         </p>
       </footer>
 
-      <div className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-3 gap-2 border-t bg-card p-2 md:hidden">
-        <a href={`tel:+${PHONE}`} className="rounded-xl bg-primary py-3 text-center text-sm font-medium text-primary-foreground">Ara</a>
-        <a href={WA} target="_blank" rel="noreferrer" className="rounded-xl bg-[var(--whatsapp)] py-3 text-center text-sm font-medium text-primary-foreground">Sipariş</a>
-        <a href={DIRECTIONS} target="_blank" rel="noreferrer" className="rounded-xl border border-primary py-3 text-center text-sm font-medium text-primary">Yol Tarifi</a>
-      </div>
       <a href={WA} target="_blank" rel="noreferrer" aria-label="WhatsApp" className="fixed bottom-6 right-6 z-50 hidden h-14 w-14 items-center justify-center rounded-full bg-[var(--whatsapp)] text-2xl text-primary-foreground shadow-xl md:flex">✆</a>
     </div>
   );

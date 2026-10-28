@@ -6,6 +6,7 @@ import dukkan from "@/assets/dukkan.jpeg.asset.json";
 import { PRICES } from "@/lib/prices";
 import { StainAdvisor } from "@/components/StainAdvisor";
 import { GoogleReviews } from "@/components/GoogleReviews";
+import { Slider } from "@/components/Slider";
 
 const PHONE = "905325725693";
 const PHONE_DISPLAY = "0532 572 56 93";
@@ -110,8 +111,15 @@ const services = [
   ["Gömlek & Ütü", "Kolalı ya da kolasız, jilet gibi ütü."],
   ["Gelinlik & Abiye", "Özel günlük kıyafetlere özel bakım."],
   ["Yorgan & Ev Tekstili", "Yorgan, battaniye, perde ve nevresim."],
-  ["Leke Çıkarma", "Zorlu lekelere profesyonel çözüm."],
-  ["Terzi & Tadilat", "Paça, fermuar ve küçük onarımlar."],
+  ["Leke Çıkarma", "Kumaşa zarar vermeden, özenli leke işlemi."],
+];
+
+const STAIN_NOTE = "Leke çıkarma çok hassas bir işlemdir. Sonuç; lekenin türüne, ne kadar süredir beklediğine, kumaşın yapısına ve rengine göre farklılık gösterir. Kumaşınızı yakmamak, rengini soldurmamak ve dokusunu bozmamak için her zaman kumaşın güvenliğini lekeden önce tutarız. Bu nedenle leke çıkarma işlemlerinde garanti veremiyoruz; ancak her ürün için kumaşın izin verdiği en iyi sonucu almak üzere özenle çalışıyoruz.";
+
+const CAMPAIGNS: [string, string][] = [
+  ["Gelinlik & Damatlık", "Düğün sonrası gelinlik ve damatlığınızı birlikte getirin, özenli bakımla saklamaya hazır teslim edelim."],
+  ["Kış Hazırlığı", "Mont, kaban ve kuştüyü montlarınız için kapıdan ücretsiz alım ve teslim."],
+  ["Yorgan & Battaniye", "Ev tekstilleriniz hijyenik temizlikle tertemiz; 3 km içinde ücretsiz servis."],
 ];
 
 const menuLinks = [
@@ -183,7 +191,30 @@ function Index() {
             <a href={DIRECTIONS} target="_blank" rel="noreferrer" className="rounded-full border border-primary px-6 py-3 font-medium text-primary">Yol Tarifi</a>
           </div>
         </div>
-        <img src={heroAsset.url} alt="Asil Kuru Temizleme dükkanı içi: logolu banko, gelinlikler ve iş başında Koray Arslan" width={1086} height={869} className="rounded-3xl shadow-xl" />
+        <Slider
+          label="Dükkan fotoğrafları"
+          items={[
+            <img key="a" src={heroAsset.url} alt="Asil Kuru Temizleme dükkanı içi: logolu banko, gelinlikler ve iş başında Koray Arslan" width={1086} height={869} className="aspect-[5/4] w-full rounded-3xl object-cover shadow-xl" />,
+            <img key="b" src={dukkan.url} alt="Asil Kuru Temizleme dükkan cephesi, Sancaktepe İnönü Mahallesi" loading="lazy" className="aspect-[5/4] w-full rounded-3xl object-cover shadow-xl" />,
+          ]}
+        />
+      </section>
+
+      <section id="kampanyalar" className="mx-auto max-w-3xl px-4 pb-12">
+        <h2 className="text-3xl font-bold text-primary" style={{ fontFamily: "var(--font-display)" }}>Kampanyalar & Avantajlar</h2>
+        <div className="mt-6">
+          <Slider
+            label="Kampanyalar"
+            auto={6000}
+            items={CAMPAIGNS.map(([t, d]) => (
+              <div key={t} className="mx-1 rounded-3xl bg-primary p-6 text-primary-foreground md:p-8">
+                <h3 className="text-2xl font-bold" style={{ fontFamily: "var(--font-display)" }}>{t}</h3>
+                <p className="mt-2 opacity-90">{d}</p>
+                <a href={`https://wa.me/${PHONE}?text=${encodeURIComponent(`Merhaba, "${t}" kampanyası için sipariş oluşturmak istiyorum.`)}`} target="_blank" rel="noreferrer" className="mt-5 inline-block rounded-full bg-[var(--whatsapp)] px-5 py-2.5 font-medium text-primary-foreground">Sipariş Oluştur</a>
+              </div>
+            ))}
+          />
+        </div>
       </section>
 
       <section id="hakkimizda" className="mx-auto max-w-3xl px-4 pb-12">
@@ -211,6 +242,10 @@ function Index() {
         <h2 className="text-3xl font-bold text-primary" style={{ fontFamily: "var(--font-display)" }}>Lekenizi Anlatın</h2>
         <p className="mt-2 text-muted-foreground">Giysinizi seçin, lekeyi yazın; yapay zekâ size uygun hizmeti önersin.</p>
         <StainAdvisor waBase={`https://wa.me/${PHONE}`} />
+        <div className="mt-6 rounded-2xl border border-primary/20 bg-[var(--soft)] p-5">
+          <h3 className="font-semibold text-primary">Kumaş Sağlığı Önceliğimizdir</h3>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{STAIN_NOTE}</p>
+        </div>
       </section>
 
       <section id="fiyatlar" className="mx-auto max-w-3xl px-4 py-14 md:py-20">

@@ -12,7 +12,8 @@ Sancaktepe ve Sarıgazi'de en yakın, özenli kuru temizleme. Sancaktepe İnön�
 - Ücretsiz servis: Dükkanın yaklaşık 3 km çevresi — Sancaktepe (İnönü, Sarıgazi, Meclis, Kemal Türkler, Atatürk, Emek) ve Çekmeköy (Çamlık, Madenler, Mehmet Akif, Hamidiye) kapıdan alım ve kapıya teslim
 - Teslimat süresi: Standart işlemler minimum 48 saatten başlar; express işlem yalnızca ürünün dükkana bizzat getirilmesiyle yapılır
 - Ödeme: Kapıda nakit, kredi kartı (mobil POS) veya Havale/EFT
-- Hizmetler: kuru temizleme (takım elbise, ceket, pantolon, kaşe kaban, mont, şişme mont, kuştüyü mont), gömlek ve ütü, gelinlik ve abiye temizliği, yorgan ve ev tekstili, leke çıkarma, terzi/tadilat
+- Hizmetler: kuru temizleme (takım elbise, ceket, pantolon, kaşe kaban, mont, şişme mont, kuştüyü mont), gömlek ve ütü, gelinlik ve abiye temizliği, yorgan ve ev tekstili, leke çıkarma (garanti verilmez; kumaş sağlığı önceliklidir)
+- Terzi/tadilat hizmeti yoktur
 - Sitede yapay zekâ destekli "Lekenizi Anlatın" aracı: giysi ve leke bilgisine göre hizmet ve tahmini fiyat önerir
 
 ## Fiyat listesi (TL)

@@ -297,7 +297,7 @@ function Index() {
             </div>
             <div className="space-y-4">
               <iframe title="Asil Kuru Temizleme uydu haritası" src={MAP} loading="lazy" className="h-72 w-full rounded-3xl border-0 shadow-lg" referrerPolicy="no-referrer-when-downgrade" />
-              <img src={dukkan.url} alt="Asil Kuru Temizleme dükkan dış görünümü" loading="lazy" className="w-full rounded-3xl object-cover shadow-lg" />
+
             </div>
           </div>
         </div>

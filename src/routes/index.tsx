@@ -246,6 +246,8 @@ function Index() {
         </div>
       </section>
 
+      <CleaningProcess />
+
       <section id="danisman" className="mx-auto max-w-3xl px-4 pt-14 md:pt-20">
         <h2 className="text-3xl font-bold text-primary" style={{ fontFamily: "var(--font-display)" }}>Lekenizi Anlatın</h2>
         <p className="mt-2 text-muted-foreground">Giysinizi seçin, lekeyi yazın; yapay zekâ size uygun hizmeti önersin.</p>

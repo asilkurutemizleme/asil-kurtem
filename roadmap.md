@@ -7,7 +7,7 @@
 - [x] Dükkan vitrin fotoğrafı + metro görünür uydu harita
 - [x] 3 km servis mahalleleri (Sancaktepe + Çekmeköy), min 48 saat teslimat, express kuralı, ödeme yöntemleri
 - [x] KVKK aydınlatma bildirimi (footer)
-- [ ] Önce dört gerçek kampanya afişi ve kampanyaya özel WhatsApp bağlantıları
-- [ ] Google Analytics ziyaretçi takibi
-- [ ] Beş aşamalı kıyafet bakım süreci
+- [x] Önce dört gerçek kampanya afişi ve kampanyaya özel WhatsApp bağlantıları
+- [x] Google Analytics ziyaretçi takibi
+- [x] Beş aşamalı kıyafet bakım süreci
 - [ ] Mobil/masaüstü kontroller ve güncel siteyi yayınla

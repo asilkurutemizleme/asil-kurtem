@@ -7,6 +7,10 @@ import { PRICES } from "@/lib/prices";
 import { StainAdvisor } from "@/components/StainAdvisor";
 import { GoogleReviews } from "@/components/GoogleReviews";
 import { Slider } from "@/components/Slider";
+import { CAMPAIGNS, campaignOrderUrl } from "@/lib/campaigns";
+import { CleaningProcess } from "@/components/CleaningProcess";
+import { Button } from "@/components/ui/button";
+import { MessageCircle } from "lucide-react";
 
 const PHONE = "905325725693";
 const PHONE_DISPLAY = "0532 572 56 93";
@@ -116,14 +120,10 @@ const services = [
 
 const STAIN_NOTE = "Leke çıkarma çok hassas bir işlemdir. Sonuç; lekenin türüne, ne kadar süredir beklediğine, kumaşın yapısına ve rengine göre farklılık gösterir. Kumaşınızı yakmamak, rengini soldurmamak ve dokusunu bozmamak için her zaman kumaşın güvenliğini lekeden önce tutarız. Bu nedenle leke çıkarma işlemlerinde garanti veremiyoruz; ancak her ürün için kumaşın izin verdiği en iyi sonucu almak üzere özenle çalışıyoruz.";
 
-const CAMPAIGNS: [string, string][] = [
-  ["Gelinlik & Damatlık", "Düğün sonrası gelinlik ve damatlığınızı birlikte getirin, özenli bakımla saklamaya hazır teslim edelim."],
-  ["Kış Hazırlığı", "Mont, kaban ve kuştüyü montlarınız için kapıdan ücretsiz alım ve teslim."],
-  ["Yorgan & Battaniye", "Ev tekstilleriniz hijyenik temizlikle tertemiz; 3 km içinde ücretsiz servis."],
-];
-
 const menuLinks = [
+  ["Kampanyalar", "#kampanyalar"],
   ["Hizmetlerimiz", "#hizmetler"],
+  ["Kıyafet Bakım Sürecimiz", "#surec"],
   ["Lekenizi Anlatın", "#danisman"],
   ["Fiyat Listesi", "#fiyatlar"],
   ["Müşteri Yorumları", "#yorumlar"],
@@ -211,11 +211,14 @@ function Index() {
           <Slider
             label="Kampanyalar"
             auto={6000}
-            items={CAMPAIGNS.map(([t, d]) => (
-              <div key={t} className="mx-1 rounded-3xl bg-primary p-6 text-primary-foreground md:p-8">
-                <h3 className="text-2xl font-bold" style={{ fontFamily: "var(--font-display)" }}>{t}</h3>
-                <p className="mt-2 opacity-90">{d}</p>
-                <a href={`https://wa.me/${PHONE}?text=${encodeURIComponent(`Merhaba, "${t}" kampanyası için sipariş oluşturmak istiyorum.`)}`} target="_blank" rel="noreferrer" className="mt-5 inline-block rounded-full bg-[var(--whatsapp)] px-5 py-2.5 font-medium text-primary-foreground">Sipariş Oluştur</a>
+            items={CAMPAIGNS.map((campaign) => (
+              <div key={campaign.id} className="pb-2">
+                <img src={campaign.image} alt={`${campaign.title} ${campaign.offer}`} width={1448} height={1086} loading="lazy" className="aspect-[4/3] w-full rounded-lg object-contain" />
+                <div className="mt-4 text-center">
+                  <h3 className="font-[family-name:var(--font-display)] text-xl font-bold text-primary">{campaign.title}</h3>
+                  <p className="mx-auto mt-2 min-h-12 max-w-lg px-4 text-sm text-muted-foreground">{campaign.offer}</p>
+                  <Button asChild size="lg" className="mt-3"><a href={campaignOrderUrl(campaign.title)} target="_blank" rel="noreferrer"><MessageCircle />Kampanyadan Yararlan</a></Button>
+                </div>
               </div>
             ))}
           />
@@ -242,6 +245,8 @@ function Index() {
           </div>
         </div>
       </section>
+
+      <CleaningProcess />
 
       <section id="danisman" className="mx-auto max-w-3xl px-4 pt-14 md:pt-20">
         <h2 className="text-3xl font-bold text-primary" style={{ fontFamily: "var(--font-display)" }}>Lekenizi Anlatın</h2>

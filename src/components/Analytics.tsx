@@ -11,7 +11,7 @@ declare global {
 export function Analytics() {
   const pathname = useLocation({ select: (location) => location.pathname });
   useEffect(() => {
-    const id = import.meta.env.VITE_LOVABLE_CONNECTOR_GOOGLE_ANALYTICS_API_KEY?.trim();
+    const id = import.meta.env['VITE_LOVABLE_CONNECTOR_GOOGLE_ANALYTICS_API_KEY']?.trim();
     if (!id || !/^G-[A-Z0-9]+$/i.test(id)) return;
     if (!window.gtag) {
       window.dataLayer = window.dataLayer || [];

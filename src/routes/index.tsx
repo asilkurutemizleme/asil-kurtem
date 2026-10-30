@@ -18,7 +18,7 @@ const OWNER = "Koray Arslan";
 const ADDRESS = "İnönü Mahallesi, Termal Sokak No: 1/A, Sancaktepe / İstanbul";
 const WA = `https://wa.me/${PHONE}?text=${encodeURIComponent("Merhaba, sipariş oluşturmak istiyorum.")}`;
 const DIRECTIONS = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(ADDRESS)}`;
-const MAP = `https://www.google.com/maps?q=${encodeURIComponent(ADDRESS)}&t=k&z=16&output=embed`;
+const MAP = `https://www.google.com/maps?q=${encodeURIComponent(ADDRESS)}&t=m&z=16&output=embed`;
 const INSTAGRAM = "https://www.instagram.com/tcasilkurutemizleme";
 
 const ABOUT = "Sancaktepe İnönü Mahallesi'nde faaliyet gösteren Asil Kuru Temizleme, profesyonel kıyafet bakımı ve hijyen çözümleri sunmaktadır. Toplu yıkama yapmak yerine, her ürünü kişiye özel olarak tek tek inceliyor ve büyük bir özenle temizliyoruz. Uzmanlık alanımız olan gelinlik temizleme, abiye ve gece kıyafetleri temizliğinin yanı sıra takım elbise ve ev tekstili ürünlerinde de titiz bir işçilik sağlıyoruz. Dükkanımızın yaklaşık 3 km çevresindeki mahallelere ücretsiz servis imkanımızla kıyafetlerinizi kapınızdan teslim alıyor ve temizlendikten sonra yine kapınıza kadar özenle teslim ediyoruz.";

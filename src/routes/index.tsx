@@ -314,7 +314,12 @@ function Index() {
       </section>
 
       <footer className="border-t py-8 text-center text-sm text-muted-foreground">
-        <p>© {new Date().getFullYear()} Asil Kuru Temizleme · Sancaktepe</p>
+        <p>
+          © {new Date().getFullYear()} Asil Kuru Temizleme · Sancaktepe ·{" "}
+          <a href="https://lovable.dev" target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">
+            Lovable ile hazırlandı
+          </a>
+        </p>
         <p className="mx-auto mt-3 max-w-2xl px-4 text-xs leading-relaxed">
           KVKK Aydınlatma Bildirimi: Bu site ve WhatsApp üzerinden paylaştığınız ad, telefon ve sipariş bilgileri, 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında yalnızca siparişinizin yürütülmesi ve size ulaşılması amacıyla işlenir; üçüncü kişilerle paylaşılmaz.
         </p>

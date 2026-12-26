@@ -46,8 +46,8 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "DryCleaningOrLaundry",
   name: "Asil Kuru Temizleme",
+  url: "https://asil-kurtem.lovable.app/",
   telephone: "+90 532 572 56 93",
-  founder: { "@type": "Person", name: OWNER },
   sameAs: [INSTAGRAM],
   address: {
     "@type": "PostalAddress",
@@ -76,7 +76,7 @@ const jsonLd = {
   potentialAction: { "@type": "OrderAction", target: `https://wa.me/${PHONE}`, name: "Sipariş Oluştur (WhatsApp)" },
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: "Kuru temizleme fiyat listesi (ücretsiz kapıdan alım ve teslim, 3 km çevresi)",
+    name: "2026 Kuru Temizleme Fiyat Listesi",
     itemListElement: PRICES.map(([n, p]) => {
       const nums = p.replace(/[.₺\s]/g, "").split("–").map(Number);
       return {

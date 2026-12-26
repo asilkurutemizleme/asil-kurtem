@@ -11,3 +11,6 @@
 - [x] Google Analytics ziyaretçi takibi
 - [x] Beş aşamalı kıyafet bakım süreci
 - [ ] Mobil/masaüstü kontroller ve güncel siteyi yayınla
+- [x] Site adresi ve 2026 fiyat listesi başlığını arama bilgileriyle eşitle; yetkiliyi kurucu olarak tanımlama
+- [ ] Google puanını ve toplam yorum sayısını güncelle — işletme sahibinin güncel bilgisi bekleniyor
+- [ ] Posta kodu ve harita koordinatlarını ekle — gerçek konum doğrulaması bekleniyor

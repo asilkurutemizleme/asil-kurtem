@@ -259,7 +259,7 @@ function Index() {
       </section>
 
       <section id="fiyatlar" className="mx-auto max-w-3xl px-4 py-14 md:py-20">
-        <h2 className="text-3xl font-bold text-primary" style={{ fontFamily: "var(--font-display)" }}>2026 Fiyat Listesi</h2>
+        <h2 className="text-3xl font-bold text-primary" style={{ fontFamily: "var(--font-display)" }}>2026 Kuru Temizleme Fiyat Listesi</h2>
         <ul className="mt-6 divide-y rounded-2xl bg-card shadow-sm">
           {PRICES.map(([p, price]) => (
             <li key={p} className="flex items-center justify-between gap-3 px-5 py-4">
